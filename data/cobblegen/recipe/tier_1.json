@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "WGL",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:oak_planks",
+    "W": "minecraft:water_bucket",
+    "G": "minecraft:glass",
+    "L": "minecraft:lava_bucket"
+  },
+  "result": {
+    "id": "cobblegen:tier_1",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MCM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "C": "cobblegen:tier_2"
+  },
+  "result": {
+    "id": "cobblegen:tier_3",
+    "count": 1
+  }
+}

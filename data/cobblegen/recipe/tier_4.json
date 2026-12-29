@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MCM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:diamond",
+    "C": "cobblegen:tier_3"
+  },
+  "result": {
+    "id": "cobblegen:tier_4",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cobblegen:tier_1",
+    "cobblegen:tier_2",
+    "cobblegen:tier_3",
+    "cobblegen:tier_4",
+    "cobblegen:tier_5"
+  ]
+}

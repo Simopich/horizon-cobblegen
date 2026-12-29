@@ -1,0 +1,15 @@
+[package]
+name = "cobblegen"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Sandboxed WebAssembly Rust/Horizon cobblestone generator mod with 5 tiers, automatic upward export, and clean buffer GUI."
+
+[package.metadata.horizon]
+sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }
