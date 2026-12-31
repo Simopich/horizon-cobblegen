@@ -2,8 +2,8 @@
 
 use mod_api::{
     AnalogOutputEvent, Block, BlockEntityPart, BlockEntityTickEvent, BlockEntityTickPostEvent,
-    BlockEntityTicksEvent, BlockPart, BlocksEvent, ClientHost, Direction, Flow, Hooks, Host,
-    HostTransaction, ITEMS, InteractionResult, ItemStack, LevelHost, MenuQuickMoveEvent,
+    BlockEntityTicksEvent, BlockPart, BlocksEvent, ClientHost, Compound, Direction, Flow, Hooks,
+    Host, HostTransaction, ITEMS, InteractionResult, ItemStack, LevelHost, MenuQuickMoveEvent,
     ModContainer, Registrar, RegistrationContext, Screen, ScreenDrawEvent, ScreenEvent,
     ScreenTooltipEvent, ServerHost, Tag, UseItemOnEvent, UseWithoutItemEvent, move_resources,
 };
@@ -41,6 +41,31 @@ fn ensure_data(data: &mut Vec<i32>) {
 
 fn read_cobble_count(items: &[Option<ItemStack>]) -> u32 {
     items.first().and_then(|s| s.as_ref()).map_or(0, ItemStack::count)
+}
+
+fn write_open_waila_nbt(
+    nbt: &mut Compound,
+    tier_name: &str,
+    stored: u32,
+    interval: u32,
+    amount: u32,
+) {
+    let mut ow = Compound::new();
+    let rate = (amount as f32 * 20.0) / interval.max(1) as f32;
+    ow.insert(
+        "lines".into(),
+        Tag::List(vec![
+            Tag::String(tier_name.into()),
+            Tag::String(format!("Rate: {rate:.1}/s").as_str().into()),
+        ]),
+    );
+    let mut bar = Compound::new();
+    bar.insert("label".into(), Tag::String("Cobblestone".into()));
+    bar.insert("value".into(), Tag::Int(stored.min(64) as i32));
+    bar.insert("max".into(), Tag::Int(64));
+    bar.insert("color".into(), Tag::String("#9E9E9E".into()));
+    ow.insert("bar".into(), Tag::Compound(bar));
+    nbt.insert("open_waila".into(), Tag::Compound(ow));
 }
 
 pub struct CobbleGenPart;
@@ -98,7 +123,7 @@ impl BlockEntityPart for CobbleGenPart {
         else {
             return;
         };
-        let Some((tier_idx, _, interval, amount)) = tier_spec(&block_id) else {
+        let Some((tier_idx, tier_name, interval, amount)) = tier_spec(&block_id) else {
             return;
         };
 
@@ -111,10 +136,17 @@ impl BlockEntityPart for CobbleGenPart {
         event.entity.data[DATA_AMOUNT] = amount as i32;
         event.entity.data[DATA_TIER_INDEX] = tier_idx as i32;
 
+        let prev_stored = match event.entity.nbt.get(&NBT_STORED.into()) {
+            Some(Tag::Int(n)) => Some((*n).max(0) as u32),
+            _ => None,
+        };
         let cur = read_cobble_count(&event.entity.items);
         if cur >= 64 {
             event.entity.data[DATA_TIMER] = interval as i32;
             event.entity.nbt.insert(NBT_STORED.into(), Tag::Int(cur as i32));
+            if prev_stored != Some(cur) || !event.entity.nbt.contains_key(&"open_waila".into()) {
+                write_open_waila_nbt(&mut event.entity.nbt, tier_name, cur, interval, amount);
+            }
             return;
         }
 
@@ -140,6 +172,9 @@ impl BlockEntityPart for CobbleGenPart {
             .entity
             .nbt
             .insert(NBT_STORED.into(), Tag::Int(final_count as i32));
+        if prev_stored != Some(final_count) || !event.entity.nbt.contains_key(&"open_waila".into()) {
+            write_open_waila_nbt(&mut event.entity.nbt, tier_name, final_count, interval, amount);
+        }
     }
 
     fn block_entity_tick_post(
