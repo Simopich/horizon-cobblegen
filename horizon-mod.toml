@@ -1,6 +1,6 @@
 id = "cobblegen"
 name = "Cobble Gen"
-version = "0.1.0"
+version = "0.1.1"
 description = "Five-tier automatic cobblestone generator for Horizon Skyblock (wood/stone, iron, gold, diamond, netherite) with ITEMS capability, upward chest export, comparator output, and buffer GUI."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "2665dcbcd7740cacd5cac383a40e1a50348c24fa40fbecc89a655a19eabf550c13baea3a189e2cab582aaa714d207c5d1625fcc928e8201b252bfe37479ebc82"
+sha512 = "2b559f0c01524c45cd7391e9a3fc7e4018bd88546baae4789df7bd4d66e06a79708082e362542243377ba44e31c4d41ca05ca97fdc9ac65b69efb1c2ebff1e2e"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
